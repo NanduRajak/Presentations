@@ -10,8 +10,10 @@ This is the maintained project plan. The original source plan remains outside th
 - React 19.2.4
 - TypeScript 5
 - Tailwind CSS v4 through `@tailwindcss/postcss`
+- AI SDK v6 with Vercel AI Gateway model strings
+- Zod 4 for generation request and output schemas
 - pnpm workspace
-- Planned later: Prisma, PostgreSQL, AI SDK or Anthropic SDK, PptxGenJS
+- Planned later: Prisma, PostgreSQL, PptxGenJS
 
 ## Product Direction
 
@@ -73,9 +75,11 @@ Generated decks must use the shared `PresentationDeck` shape:
 
 Build the AI generation contract and streaming route.
 
-- Add generation prompts and layout instructions.
-- Stream generation status to the UI.
-- Return structured slide JSON only.
+- Use AI SDK v6 `streamText` with `Output.object` for structured generation.
+- Read the model from `SLIDEFORGE_AI_MODEL` and credentials from `AI_GATEWAY_API_KEY`.
+- Add generation prompts and layout instructions from runtime skills and the layout catalog.
+- Stream generation status to the UI through `/api/presentations/generate`.
+- Return structured slide JSON only after validation passes.
 - Persist generated slides after persistence is available.
 
 ### 4-editor

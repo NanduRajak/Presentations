@@ -18,3 +18,10 @@ export type RecentPresentation = {
   updatedAt: string;
   slideCount: number;
 };
+
+export type GenerationProgressStep = {
+  status: "received" | "planning" | "generating" | "validating" | "complete";
+  title: string;
+  detail: string;
+  state: "done" | "active" | "pending";
+};

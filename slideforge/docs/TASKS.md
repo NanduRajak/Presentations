@@ -31,10 +31,10 @@ Track implementation here. Update this file when scope changes or tasks are comp
 
 ## 3-generator
 
-- [ ] Choose AI SDK integration after checking current official docs.
-- [ ] Add generation prompt contract.
-- [ ] Add streaming generation route.
-- [ ] Add UI status states for generation progress.
+- [x] Choose AI SDK integration after checking current official docs.
+- [x] Add generation prompt contract.
+- [x] Add streaming generation route.
+- [x] Add UI status states for generation progress.
 
 ## 4-editor
 

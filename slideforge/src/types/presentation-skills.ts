@@ -1,3 +1,5 @@
+import type { ContentDensity, SlideLayout, SlideVisualRole } from "./presentation";
+
 export type PresentationSkillStage =
   | "briefing"
   | "narrative"
@@ -15,22 +17,6 @@ export type PresentationSkillId =
   | "slide-content-discipline"
   | "pptx-export-readiness"
   | "final-validation";
-
-export type SlideLayout =
-  | "title"
-  | "agenda"
-  | "section-divider"
-  | "title-content"
-  | "two-column"
-  | "image-led"
-  | "stat-cards"
-  | "comparison"
-  | "timeline"
-  | "chart"
-  | "quote"
-  | "closing";
-
-export type ContentDensity = "low" | "medium" | "high";
 
 export type PresentationSkill = {
   id: PresentationSkillId;
@@ -74,7 +60,7 @@ export type SlidePlan = {
   title: string;
   intent: string;
   layout: SlideLayout;
-  visualRole: "image" | "chart" | "icon-system" | "shape-system" | "table" | "quote";
+  visualRole: SlideVisualRole;
   contentDensity: ContentDensity;
   requiredVisual: string;
   responsiveNotes: string;

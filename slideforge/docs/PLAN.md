@@ -53,8 +53,21 @@ Define the data contract for generated decks.
 
 - Add TypeScript slide and presentation types.
 - Define supported slide layouts and chart shapes.
-- Add validation when a runtime schema library is introduced.
+- Add dependency-free contract validation until a runtime schema library is introduced.
+- Add a shared layout catalog for AI prompts, browser preview, and PPTX export.
+- Add lightweight sample decks for local UI preview without AI calls.
 - Keep the schema small enough for reliable AI output.
+
+## Slide JSON Contract
+
+Generated decks must use the shared `PresentationDeck` shape:
+
+- A deck has `id`, `title`, `description`, `status`, `audience`, `goal`, `theme`, timestamps, and ordered `slides`.
+- A slide has a contiguous 1-based `index`, `title`, `layout`, `visualRole`, `contentDensity`, `speakerNotes`, and `elements`.
+- Slide elements are typed as `text`, `visual`, or `chart`.
+- Every slide must have at least one visual or chart element.
+- Layouts must come from the shared layout catalog.
+- Placeholder content is invalid.
 
 ### 3-generator
 

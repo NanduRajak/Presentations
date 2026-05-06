@@ -1,3 +1,5 @@
+import type { PresentationStatus } from "./presentation";
+
 export type MilestoneStatus = "done" | "active" | "planned";
 
 export type FoundationMilestone = {
@@ -12,7 +14,7 @@ export type FoundationMilestone = {
 export type RecentPresentation = {
   id: string;
   title: string;
-  status: "draft" | "ready" | "planned";
+  status: PresentationStatus;
   updatedAt: string;
   slideCount: number;
 };

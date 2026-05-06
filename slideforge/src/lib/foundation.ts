@@ -1,4 +1,5 @@
 import type { FoundationMilestone, RecentPresentation } from "@/types/foundation";
+import { sampleDecks, slideLayoutCatalog } from "@/lib/presentations";
 
 export const foundationMilestones: FoundationMilestone[] = [
   {
@@ -20,15 +21,15 @@ export const foundationMilestones: FoundationMilestone[] = [
   {
     id: "2-core-types",
     title: "Core types",
-    status: "active",
+    status: "done",
     summary: "Slide schema, presentation state, layout catalog, and validation contract.",
-    tasksCompleted: 0,
-    tasksTotal: 4,
+    tasksCompleted: 6,
+    tasksTotal: 6,
   },
   {
     id: "3-generator",
     title: "Generator",
-    status: "planned",
+    status: "active",
     summary: "AI prompt contract, structured slide output, and generation stream states.",
     tasksCompleted: 0,
     tasksTotal: 4,
@@ -67,25 +68,16 @@ export const foundationMilestones: FoundationMilestone[] = [
   },
 ];
 
-export const recentPresentations: RecentPresentation[] = [
-  {
-    id: "seed-board-review",
-    title: "Board Review Draft",
-    status: "planned",
-    updatedAt: "Not generated yet",
-    slideCount: 0,
-  },
-  {
-    id: "seed-market-map",
-    title: "Market Map",
-    status: "planned",
-    updatedAt: "Not generated yet",
-    slideCount: 0,
-  },
-];
+export const recentPresentations: RecentPresentation[] = sampleDecks.map((deck) => ({
+  id: deck.id,
+  title: deck.title,
+  status: deck.status,
+  updatedAt: "Sample deck",
+  slideCount: deck.slides.length,
+}));
 
 export const appStats = [
-  { label: "Foundation tasks", value: "6/6" },
-  { label: "Planned milestones", value: "8" },
+  { label: "Deck samples", value: String(sampleDecks.length) },
+  { label: "Slide layouts", value: String(slideLayoutCatalog.length) },
   { label: "Runtime AI calls", value: "0" },
 ];

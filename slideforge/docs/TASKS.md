@@ -22,10 +22,12 @@ Track implementation here. Update this file when scope changes or tasks are comp
 
 ## 2-core-types
 
-- [ ] Define slide layout types.
-- [ ] Define presentation and generation state types.
-- [ ] Add runtime validation once a schema dependency is introduced.
-- [ ] Document the slide JSON contract.
+- [x] Define slide layout types.
+- [x] Define presentation and generation state types.
+- [x] Add dependency-free deck contract validation.
+- [x] Add shared layout catalog.
+- [x] Add lightweight sample deck data.
+- [x] Document the slide JSON contract.
 
 ## 3-generator
 

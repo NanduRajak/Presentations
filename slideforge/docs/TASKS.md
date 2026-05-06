@@ -6,8 +6,8 @@ Track implementation here. Update this file when scope changes or tasks are comp
 
 - [x] Add maintained project plan in `docs/PLAN.md`.
 - [x] Add task tracker in `docs/TASKS.md`.
-- [ ] Update app metadata to SlideForge.
-- [ ] Add useful shared foundation data or types.
+- [x] Update app metadata to SlideForge.
+- [x] Add useful shared foundation data or types.
 - [ ] Replace starter page with a production-style app shell.
 - [ ] Run lint and build.
 - [ ] Commit foundation work in clean semantic commits.

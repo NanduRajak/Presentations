@@ -9,8 +9,8 @@ Track implementation here. Update this file when scope changes or tasks are comp
 - [x] Update app metadata to SlideForge.
 - [x] Add useful shared foundation data or types.
 - [x] Replace starter page with a production-style app shell.
-- [ ] Run lint and build.
-- [ ] Commit foundation work in clean semantic commits.
+- [x] Run lint and build.
+- [x] Commit foundation work in clean semantic commits.
 
 ## 1-core-types
 

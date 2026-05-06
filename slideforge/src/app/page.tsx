@@ -1,14 +1,19 @@
+import { PresentationEditor } from "@/components/presentations";
 import {
   appStats,
   foundationMilestones,
   generationProgressSteps,
   recentPresentations,
 } from "@/lib/foundation";
+import { sampleDecks } from "@/lib/presentations";
 
 export default function Home() {
   const activeMilestone = foundationMilestones.find(
     (milestone) => milestone.status === "active",
   );
+  const activeMilestoneProgress = activeMilestone
+    ? `${(activeMilestone.tasksCompleted / activeMilestone.tasksTotal) * 100}%`
+    : "0%";
 
   return (
     <main className="min-h-screen bg-[#f7f4ee] text-[#181713]">
@@ -108,7 +113,10 @@ export default function Home() {
                 </span>
               </div>
               <div className="mt-3 h-2 rounded-full bg-[#ece4d8]">
-                <div className="h-2 w-1/3 rounded-full bg-[#181713]" />
+                <div
+                  className="h-2 rounded-full bg-[#181713]"
+                  style={{ width: activeMilestoneProgress }}
+                />
               </div>
             </div>
           </aside>
@@ -155,6 +163,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <PresentationEditor decks={sampleDecks} />
 
         <section className="grid gap-5 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)]">
           <div className="rounded-lg bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.08),0_18px_40px_rgba(40,35,24,0.08)]">

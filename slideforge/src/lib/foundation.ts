@@ -33,7 +33,7 @@ export const foundationMilestones: FoundationMilestone[] = [
   {
     id: "3-generator",
     title: "Generator",
-    status: "active",
+    status: "done",
     summary: "AI prompt contract, structured slide output, and generation stream states.",
     tasksCompleted: 4,
     tasksTotal: 4,
@@ -41,15 +41,15 @@ export const foundationMilestones: FoundationMilestone[] = [
   {
     id: "4-editor",
     title: "Editor",
-    status: "planned",
+    status: "done",
     summary: "16:9 slide canvas, slide navigation, selected slide editing, and empty states.",
-    tasksCompleted: 0,
+    tasksCompleted: 4,
     tasksTotal: 4,
   },
   {
     id: "5-export",
     title: "Export",
-    status: "planned",
+    status: "active",
     summary: "Editable PowerPoint export through a server-side PPTX builder.",
     tasksCompleted: 0,
     tasksTotal: 4,
@@ -83,7 +83,7 @@ export const recentPresentations: RecentPresentation[] = sampleDecks.map((deck) 
 export const appStats = [
   { label: "Deck samples", value: String(sampleDecks.length) },
   { label: "Slide layouts", value: String(slideLayoutCatalog.length) },
-  { label: "Generator route", value: "SSE" },
+  { label: "Editor mode", value: "Local" },
 ];
 
 export const generationProgressSteps: GenerationProgressStep[] = [
@@ -103,18 +103,18 @@ export const generationProgressSteps: GenerationProgressStep[] = [
     status: "generating",
     title: "Generate structure",
     detail: "Stream AI SDK v6 structured output through the provider-neutral contract.",
-    state: "active",
+    state: "done",
   },
   {
     status: "validating",
     title: "Validate output",
     detail: "Block unsafe decks with skill validation and core deck contract checks.",
-    state: "pending",
+    state: "done",
   },
   {
     status: "complete",
     title: "Return deck",
     detail: "Emit complete event only after blocking issues are clear.",
-    state: "pending",
+    state: "done",
   },
 ];

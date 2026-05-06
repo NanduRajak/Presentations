@@ -88,7 +88,7 @@ Build the browser editing and preview surface.
 
 - Render 16:9 slide previews from slide JSON.
 - Add slide navigation and selected-slide editing.
-- Add empty, loading, error, and regeneration states.
+- Add empty states and contract validation feedback for local edits.
 - Keep editor components separate from generation logic.
 
 ### 5-export

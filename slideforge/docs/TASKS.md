@@ -38,10 +38,10 @@ Track implementation here. Update this file when scope changes or tasks are comp
 
 ## 4-editor
 
-- [ ] Add 16:9 slide canvas.
-- [ ] Add slide list and selected slide state.
-- [ ] Add basic slide detail editing.
-- [ ] Add empty and error states.
+- [x] Add 16:9 slide canvas.
+- [x] Add slide list and selected slide state.
+- [x] Add basic slide detail editing.
+- [x] Add empty and error states.
 
 ## 5-export
 

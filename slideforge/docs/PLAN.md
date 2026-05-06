@@ -38,7 +38,16 @@ Set up a maintainable project foundation before building AI, database, or export
 - Update app metadata from starter defaults.
 - Avoid broad dependency installation.
 
-### 1-core-types
+### 1-runtime-skills
+
+Create the provider-neutral skill layer that forces planning before slide generation.
+
+- Add app-owned runtime skills for brief intake, narrative planning, layout planning, visual design, content discipline, PPTX export readiness, and final validation.
+- Keep skills concise and typed so future AI routes can select and execute them consistently.
+- Require final validation before returning generated slides or PPTX output.
+- Distill guidance from external presentation skills without copying their full content into the app.
+
+### 2-core-types
 
 Define the data contract for generated decks.
 
@@ -47,7 +56,7 @@ Define the data contract for generated decks.
 - Add validation when a runtime schema library is introduced.
 - Keep the schema small enough for reliable AI output.
 
-### 2-generator
+### 3-generator
 
 Build the AI generation contract and streaming route.
 
@@ -56,7 +65,7 @@ Build the AI generation contract and streaming route.
 - Return structured slide JSON only.
 - Persist generated slides after persistence is available.
 
-### 3-editor
+### 4-editor
 
 Build the browser editing and preview surface.
 
@@ -65,7 +74,7 @@ Build the browser editing and preview surface.
 - Add empty, loading, error, and regeneration states.
 - Keep editor components separate from generation logic.
 
-### 4-export
+### 5-export
 
 Build PowerPoint export.
 
@@ -74,7 +83,7 @@ Build PowerPoint export.
 - Preserve editability of text, shapes, charts, and images where possible.
 - Add a download route after server-side builder logic exists.
 
-### 5-persistence-auth
+### 6-persistence-auth
 
 Add durable user data and access control.
 
@@ -83,7 +92,7 @@ Add durable user data and access control.
 - Add dashboard routes for listing, opening, and deleting presentations.
 - Keep local environment variables untracked.
 
-### 6-polish
+### 7-polish
 
 Improve reliability and user experience.
 
@@ -91,6 +100,19 @@ Improve reliability and user experience.
 - Add accessibility and keyboard interaction checks.
 - Add focused tests for schemas, generation contracts, API routes, and PPTX export.
 - Add production error handling and observability hooks.
+
+## Runtime Skill Flow
+
+The future LLM generation route must run these steps in order:
+
+1. Convert the user prompt into a deck brief.
+2. Select applicable runtime skills from the registry.
+3. Produce a narrative deck plan.
+4. Produce slide-by-slide layout plans.
+5. Produce a visual design system.
+6. Generate slide JSON only after planning passes.
+7. Run final validation.
+8. Revise the plan or slide JSON until blocking validation issues are cleared.
 
 ## Architecture Defaults
 

@@ -4,21 +4,29 @@ export const foundationMilestones: FoundationMilestone[] = [
   {
     id: "0-foundation",
     title: "Foundation",
-    status: "active",
+    status: "done",
     summary: "Project structure, maintained plan, task tracker, metadata, and app shell.",
-    tasksCompleted: 2,
+    tasksCompleted: 6,
     tasksTotal: 6,
   },
   {
-    id: "1-core-types",
+    id: "1-runtime-skills",
+    title: "Runtime skills",
+    status: "done",
+    summary: "Provider-neutral presentation skills, staged generation flow, and final validation.",
+    tasksCompleted: 4,
+    tasksTotal: 4,
+  },
+  {
+    id: "2-core-types",
     title: "Core types",
-    status: "planned",
+    status: "active",
     summary: "Slide schema, presentation state, layout catalog, and validation contract.",
     tasksCompleted: 0,
     tasksTotal: 4,
   },
   {
-    id: "2-generator",
+    id: "3-generator",
     title: "Generator",
     status: "planned",
     summary: "AI prompt contract, structured slide output, and generation stream states.",
@@ -26,7 +34,7 @@ export const foundationMilestones: FoundationMilestone[] = [
     tasksTotal: 4,
   },
   {
-    id: "3-editor",
+    id: "4-editor",
     title: "Editor",
     status: "planned",
     summary: "16:9 slide canvas, slide navigation, selected slide editing, and empty states.",
@@ -34,7 +42,7 @@ export const foundationMilestones: FoundationMilestone[] = [
     tasksTotal: 4,
   },
   {
-    id: "4-export",
+    id: "5-export",
     title: "Export",
     status: "planned",
     summary: "Editable PowerPoint export through a server-side PPTX builder.",
@@ -42,7 +50,7 @@ export const foundationMilestones: FoundationMilestone[] = [
     tasksTotal: 4,
   },
   {
-    id: "5-persistence-auth",
+    id: "6-persistence-auth",
     title: "Persistence and auth",
     status: "planned",
     summary: "Prisma, PostgreSQL, authentication, and dashboard CRUD.",
@@ -50,7 +58,7 @@ export const foundationMilestones: FoundationMilestone[] = [
     tasksTotal: 4,
   },
   {
-    id: "6-polish",
+    id: "7-polish",
     title: "Polish",
     status: "planned",
     summary: "Upload context, accessibility checks, tests, and production error handling.",
@@ -77,7 +85,7 @@ export const recentPresentations: RecentPresentation[] = [
 ];
 
 export const appStats = [
-  { label: "Foundation tasks", value: "2/6" },
-  { label: "Planned milestones", value: "7" },
+  { label: "Foundation tasks", value: "6/6" },
+  { label: "Planned milestones", value: "8" },
   { label: "Runtime AI calls", value: "0" },
 ];

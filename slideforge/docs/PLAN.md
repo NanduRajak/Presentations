@@ -1,0 +1,116 @@
+# SlideForge Build Plan
+
+SlideForge is an AI-assisted presentation workspace for generating, editing, previewing, and exporting editable 16:9 PowerPoint decks.
+
+This is the maintained project plan. The original source plan remains outside the repository at `/Users/nandurajak/Downloads/PLAN(1).md` and must not be edited.
+
+## Current Stack
+
+- Next.js 16.2.5 with App Router
+- React 19.2.4
+- TypeScript 5
+- Tailwind CSS v4 through `@tailwindcss/postcss`
+- pnpm workspace
+- Planned later: Prisma, PostgreSQL, AI SDK or Anthropic SDK, PptxGenJS
+
+## Product Direction
+
+The app should feel like a focused production tool, not a marketing page. The first screen should help a user start a deck, understand build progress, and see where generated presentations will appear.
+
+Core product requirements:
+
+- Generate structured slide JSON from a prompt.
+- Preview slides in a browser using the same slide model used for export.
+- Export fully editable `.pptx` files.
+- Support later conversational edits such as changing a slide, theme, chart, or section.
+- Keep the slide schema as the contract between AI generation, preview rendering, persistence, and PPTX export.
+
+## Milestones
+
+### 0-foundation
+
+Set up a maintainable project foundation before building AI, database, or export features.
+
+- Add this maintained plan and a task tracker.
+- Keep App Router routes in `src/app`.
+- Add shared application code outside routes only when it has real content.
+- Replace the default Next.js starter page with a minimal SlideForge app shell.
+- Update app metadata from starter defaults.
+- Avoid broad dependency installation.
+
+### 1-core-types
+
+Define the data contract for generated decks.
+
+- Add TypeScript slide and presentation types.
+- Define supported slide layouts and chart shapes.
+- Add validation when a runtime schema library is introduced.
+- Keep the schema small enough for reliable AI output.
+
+### 2-generator
+
+Build the AI generation contract and streaming route.
+
+- Add generation prompts and layout instructions.
+- Stream generation status to the UI.
+- Return structured slide JSON only.
+- Persist generated slides after persistence is available.
+
+### 3-editor
+
+Build the browser editing and preview surface.
+
+- Render 16:9 slide previews from slide JSON.
+- Add slide navigation and selected-slide editing.
+- Add empty, loading, error, and regeneration states.
+- Keep editor components separate from generation logic.
+
+### 4-export
+
+Build PowerPoint export.
+
+- Convert slide JSON to `.pptx` using PptxGenJS.
+- Use a 16:9 layout.
+- Preserve editability of text, shapes, charts, and images where possible.
+- Add a download route after server-side builder logic exists.
+
+### 5-persistence-auth
+
+Add durable user data and access control.
+
+- Add Prisma and PostgreSQL only when persistence work starts.
+- Add authentication after the presentation model is stable.
+- Add dashboard routes for listing, opening, and deleting presentations.
+- Keep local environment variables untracked.
+
+### 6-polish
+
+Improve reliability and user experience.
+
+- Add file upload context for PDF, DOCX, and text sources.
+- Add accessibility and keyboard interaction checks.
+- Add focused tests for schemas, generation contracts, API routes, and PPTX export.
+- Add production error handling and observability hooks.
+
+## Architecture Defaults
+
+- Prefer server components unless client interactivity is required.
+- Keep route handlers thin and move domain logic into `src/lib`.
+- Keep reusable UI in `src/components`.
+- Keep shared types in `src/types`.
+- Keep hooks in `src/hooks` only when client state needs reuse.
+- Add dependencies per milestone, not all at once.
+
+## Git Workflow
+
+- Use a feature branch for each implementation milestone.
+- Commit semantic chunks rather than one large mixed commit.
+- Keep commit subjects short and action-oriented.
+- Run lint and build before finalizing a milestone.
+
+## Reference Docs
+
+- Next.js App Router project structure: https://nextjs.org/docs/app/getting-started/project-structure
+- Tailwind CSS v4 with Next.js: https://tailwindcss.com/docs/installation/framework-guides/nextjs
+- Prisma with Next.js: https://docs.prisma.io/docs/guides/frameworks/nextjs
+- Git commit guidance: https://git-scm.com/docs/git-commit

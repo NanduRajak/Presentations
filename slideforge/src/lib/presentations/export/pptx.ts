@@ -1,4 +1,4 @@
-import pptxgen from "pptxgenjs";
+import pptxgenImport from "pptxgenjs";
 import type {
   ChartSlideElement,
   DeckTheme,
@@ -19,8 +19,13 @@ type Box = {
   h: number;
 };
 
+type PptxInstance = InstanceType<typeof pptxgenImport>;
+type PptxSlide = ReturnType<PptxInstance["addSlide"]>;
+type PptxChartName = Parameters<PptxSlide["addChart"]>[0];
+
 export async function buildPresentationPptx(deck: PresentationDeck): Promise<Buffer> {
-  const pptx = new pptxgen();
+  const PptxGen = resolvePptxGen();
+  const pptx = new PptxGen();
   pptx.layout = "LAYOUT_WIDE";
   pptx.author = "SlideForge";
   pptx.company = "SlideForge";
@@ -62,8 +67,16 @@ export async function buildPresentationPptx(deck: PresentationDeck): Promise<Buf
   return toBuffer(output);
 }
 
+function resolvePptxGen() {
+  return (
+    typeof pptxgenImport === "function"
+      ? pptxgenImport
+      : (pptxgenImport as unknown as { default: typeof pptxgenImport }).default
+  );
+}
+
 function renderSlideHeader(
-  slide: pptxgen.Slide,
+  slide: PptxSlide,
   deckSlide: Slide,
   theme: DeckTheme,
   palette: ReturnType<typeof normalizePalette>,
@@ -113,8 +126,8 @@ function renderSlideHeader(
 }
 
 function renderSlideBody(
-  pptx: pptxgen,
-  slide: pptxgen.Slide,
+  pptx: PptxInstance,
+  slide: PptxSlide,
   deckSlide: Slide,
   theme: DeckTheme,
   palette: ReturnType<typeof normalizePalette>,
@@ -145,7 +158,7 @@ function renderSlideBody(
 }
 
 function renderTextElements(
-  slide: pptxgen.Slide,
+  slide: PptxSlide,
   elements: TextSlideElement[],
   box: Box,
   theme: DeckTheme,
@@ -177,7 +190,7 @@ function renderTextElements(
 }
 
 function renderVisualElement(
-  slide: pptxgen.Slide,
+  slide: PptxSlide,
   element: VisualSlideElement,
   box: Box,
   theme: DeckTheme,
@@ -237,8 +250,8 @@ function renderVisualElement(
 }
 
 function renderChartElement(
-  pptx: pptxgen,
-  slide: pptxgen.Slide,
+  pptx: PptxInstance,
+  slide: PptxSlide,
   element: ChartSlideElement,
   box: Box,
   theme: DeckTheme,
@@ -273,7 +286,7 @@ function renderChartElement(
 }
 
 function renderSlideFooter(
-  slide: pptxgen.Slide,
+  slide: PptxSlide,
   deckSlide: Slide,
   deck: PresentationDeck,
   palette: ReturnType<typeof normalizePalette>,
@@ -402,7 +415,7 @@ function getTitleFontSize(title: string): number {
 
 function getPptxChartType(
   chartType: ChartSlideElement["chartType"],
-): pptxgen.CHART_NAME {
+): PptxChartName {
   if (chartType === "doughnut") {
     return "doughnut";
   }

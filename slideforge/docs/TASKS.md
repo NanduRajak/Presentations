@@ -57,8 +57,10 @@ Track implementation here. Update this file when scope changes or tasks are comp
 - [x] Add initial presentation migration artifact.
 - [x] Add saved presentation API routes.
 - [x] Add save/load UI for editable deck JSON.
-- [ ] Run Prisma migration against a configured database.
-- [ ] Verify save/load with a real `DATABASE_URL`.
+- [x] Normalize persistence API error responses.
+- [x] Add persistence verification script.
+- [x] Run Prisma migration against a configured database.
+- [x] Verify save/load with a real `DATABASE_URL`.
 
 ## 7-polish
 

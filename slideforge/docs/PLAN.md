@@ -111,6 +111,7 @@ Add durable saved decks without adding authentication yet.
 - Store editable `PresentationDeck` JSON, validation state, generation metadata, and export metadata.
 - Add routes for listing, saving, loading, and updating saved presentations.
 - Wire the generation/edit/export workspace to save only valid decks.
+- Add a repeatable persistence verification script for DB-backed save, load, update, validation, and export checks.
 - Keep local environment variables untracked.
 - Defer authentication until saved deck workflows are stable.
 

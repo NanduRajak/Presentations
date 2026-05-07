@@ -1,10 +1,15 @@
 import "dotenv/config";
+import { config as loadEnv } from "dotenv";
 import { defineConfig } from "prisma/config";
 
-const databaseUrl =
-  process.env.DIRECT_URL ??
-  process.env.DATABASE_URL ??
-  "postgresql://slideforge:slideforge@localhost:5432/slideforge";
+loadEnv({ path: "../.env", override: false, quiet: true });
+
+const isGenerateCommand = process.argv.includes("generate");
+const databaseUrl = process.env.DIRECT_URL ?? process.env.DATABASE_URL;
+
+if (!databaseUrl && !isGenerateCommand) {
+  throw new Error("DIRECT_URL or DATABASE_URL is required for Prisma database commands.");
+}
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
@@ -12,6 +17,6 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    url: databaseUrl,
+    url: databaseUrl ?? "postgresql://slideforge:slideforge@localhost:5432/slideforge",
   },
 });

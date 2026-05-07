@@ -1,5 +1,8 @@
 import { PrismaPg } from "@prisma/adapter-pg";
+import { config as loadEnv } from "dotenv";
 import { PrismaClient } from "@/generated/prisma/client";
+
+loadEnv({ path: "../.env", override: false, quiet: true });
 
 export class DatabaseConfigurationError extends Error {
   constructor() {

@@ -49,15 +49,15 @@ export const foundationMilestones: FoundationMilestone[] = [
   {
     id: "5-export",
     title: "Export",
-    status: "active",
+    status: "done",
     summary: "Editable PowerPoint export through a server-side PPTX builder.",
-    tasksCompleted: 0,
+    tasksCompleted: 4,
     tasksTotal: 4,
   },
   {
     id: "6-persistence-auth",
     title: "Persistence and auth",
-    status: "planned",
+    status: "active",
     summary: "Prisma, PostgreSQL, authentication, and dashboard CRUD.",
     tasksCompleted: 0,
     tasksTotal: 4,

@@ -52,6 +52,8 @@ export function PresentationEditor({ decks }: PresentationEditorProps) {
   const [selectedDeckId, setSelectedDeckId] = useState(decks[0]?.id ?? "");
   const [deck, setDeck] = useState<PresentationDeck>(() => cloneDeck(initialDeck));
   const [selectedSlideId, setSelectedSlideId] = useState(deck.slides[0]?.id ?? "");
+  const [exportState, setExportState] = useState<"idle" | "exporting">("idle");
+  const [exportError, setExportError] = useState("");
 
   const selectedSlide = deck.slides.find((slide) => slide.id === selectedSlideId);
   const textElements = selectedSlide ? getSlideTextElements(selectedSlide) : [];
@@ -71,9 +73,11 @@ export function PresentationEditor({ decks }: PresentationEditorProps) {
     setSelectedDeckId(deckId);
     setDeck(clonedDeck);
     setSelectedSlideId(clonedDeck.slides[0]?.id ?? "");
+    setExportError("");
   }
 
   function updateSelectedSlide(updater: (slide: Slide) => Slide) {
+    setExportError("");
     setDeck((currentDeck) => ({
       ...currentDeck,
       updatedAt: new Date().toISOString(),
@@ -92,6 +96,43 @@ export function PresentationEditor({ decks }: PresentationEditorProps) {
           : element,
       ),
     }));
+  }
+
+  async function exportDeck() {
+    setExportState("exporting");
+    setExportError("");
+
+    try {
+      const response = await fetch("/api/presentations/export", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(deck),
+      });
+
+      if (!response.ok) {
+        const payload = (await response.json().catch(() => null)) as {
+          error?: { message?: string };
+        } | null;
+        throw new Error(payload?.error?.message ?? "PPTX export failed.");
+      }
+
+      const blob = await response.blob();
+      const fileName = getExportFileName(response, deck.title);
+      const href = URL.createObjectURL(blob);
+      const anchor = document.createElement("a");
+      anchor.href = href;
+      anchor.download = fileName;
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(href);
+    } catch (error) {
+      setExportError(error instanceof Error ? error.message : "PPTX export failed.");
+    } finally {
+      setExportState("idle");
+    }
   }
 
   if (decks.length === 0) {
@@ -184,6 +225,12 @@ export function PresentationEditor({ decks }: PresentationEditorProps) {
             />
           )}
           <ValidationPanel issues={validation.issues} ok={validation.ok} />
+          <ExportPanel
+            error={exportError}
+            isExporting={exportState === "exporting"}
+            isValid={validation.ok}
+            onExport={exportDeck}
+          />
         </aside>
       </div>
     </section>
@@ -376,6 +423,44 @@ function ValidationPanel({
   );
 }
 
+function ExportPanel({
+  error,
+  isExporting,
+  isValid,
+  onExport,
+}: {
+  error: string;
+  isExporting: boolean;
+  isValid: boolean;
+  onExport: () => void;
+}) {
+  return (
+    <div className="rounded-md bg-[#f7f4ee] p-4 shadow-[inset_0_0_0_1px_rgba(24,23,19,0.08)]">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between xl:flex-col xl:items-stretch">
+        <div>
+          <h3 className="font-semibold">PowerPoint export</h3>
+          <p className="mt-1 text-pretty text-sm leading-6 text-[#5f584b]">
+            Export the current local deck as editable PPTX.
+          </p>
+        </div>
+        <button
+          className="min-h-11 rounded-md bg-[#315c54] px-4 py-3 text-sm font-semibold text-white transition-[background,transform] enabled:hover:bg-[#264a44] enabled:active:scale-[0.96] disabled:cursor-not-allowed disabled:bg-[#c7bca5] disabled:text-[#5f584b]"
+          disabled={!isValid || isExporting}
+          onClick={onExport}
+          type="button"
+        >
+          {isExporting ? "Exporting..." : "Export PPTX"}
+        </button>
+      </div>
+      {error ? (
+        <p className="mt-3 rounded-md bg-white p-3 text-sm leading-6 text-[#8a3d2a] shadow-[inset_0_0_0_1px_rgba(138,61,42,0.18)]">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 function MetadataItem({ label, value }: { label: string; value: string }) {
   return (
     <div>
@@ -385,4 +470,21 @@ function MetadataItem({ label, value }: { label: string; value: string }) {
       <p className="mt-1 truncate text-sm font-semibold text-[#181713]">{value}</p>
     </div>
   );
+}
+
+function getExportFileName(response: Response, fallbackTitle: string): string {
+  const contentDisposition = response.headers.get("Content-Disposition");
+  const headerFileName = contentDisposition?.match(/filename="([^"]+)"/)?.[1];
+
+  if (headerFileName) {
+    return headerFileName;
+  }
+
+  const safeTitle = fallbackTitle
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  return `${safeTitle || "slideforge-deck"}.pptx`;
 }

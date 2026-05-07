@@ -12,8 +12,9 @@ This is the maintained project plan. The original source plan remains outside th
 - Tailwind CSS v4 through `@tailwindcss/postcss`
 - AI SDK v6 with Vercel AI Gateway model strings
 - Zod 4 for generation request and output schemas
+- PptxGenJS 4 for editable PowerPoint export
 - pnpm workspace
-- Planned later: Prisma, PostgreSQL, PptxGenJS
+- Planned later: Prisma, PostgreSQL
 
 ## Product Direction
 
@@ -99,6 +100,7 @@ Build PowerPoint export.
 - Use a 16:9 layout.
 - Preserve editability of text, shapes, charts, and images where possible.
 - Add a download route after server-side builder logic exists.
+- Keep export server-side so the client editor stays small.
 
 ### 6-persistence-auth
 

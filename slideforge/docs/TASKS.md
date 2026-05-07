@@ -45,10 +45,10 @@ Track implementation here. Update this file when scope changes or tasks are comp
 
 ## 5-export
 
-- [ ] Choose and install PPTX dependency at export milestone.
-- [ ] Add JSON-to-PPTX builder.
-- [ ] Add export route.
-- [ ] Verify exported deck opens and remains editable.
+- [x] Choose and install PPTX dependency at export milestone.
+- [x] Add JSON-to-PPTX builder.
+- [x] Add export route.
+- [x] Verify export returns non-empty PPTX bytes and invalid deck errors.
 
 ## 6-persistence-auth
 

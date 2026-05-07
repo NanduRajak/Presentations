@@ -50,12 +50,15 @@ Track implementation here. Update this file when scope changes or tasks are comp
 - [x] Add export route.
 - [x] Verify export returns non-empty PPTX bytes and invalid deck errors.
 
-## 6-persistence-auth
+## 6-persistence-flow
 
-- [ ] Choose PostgreSQL provider and environment strategy.
-- [ ] Add Prisma schema and migrations.
-- [ ] Add authentication.
-- [ ] Add dashboard presentation CRUD.
+- [x] Choose Prisma Postgres environment strategy.
+- [x] Add Prisma schema and generated client workflow.
+- [x] Add initial presentation migration artifact.
+- [x] Add saved presentation API routes.
+- [x] Add save/load UI for editable deck JSON.
+- [ ] Run Prisma migration against a configured database.
+- [ ] Verify save/load with a real `DATABASE_URL`.
 
 ## 7-polish
 

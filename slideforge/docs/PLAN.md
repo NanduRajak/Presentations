@@ -13,8 +13,9 @@ This is the maintained project plan. The original source plan remains outside th
 - AI SDK v6 with Vercel AI Gateway model strings
 - Zod 4 for generation request and output schemas
 - PptxGenJS 4 for editable PowerPoint export
+- Prisma 7 with Prisma Postgres for saved editable deck JSON
+- shadcn/ui-owned components and Lucide icons for the app workspace
 - pnpm workspace
-- Planned later: Prisma, PostgreSQL
 
 ## Product Direction
 
@@ -102,14 +103,16 @@ Build PowerPoint export.
 - Add a download route after server-side builder logic exists.
 - Keep export server-side so the client editor stays small.
 
-### 6-persistence-auth
+### 6-persistence-flow
 
-Add durable user data and access control.
+Add durable saved decks without adding authentication yet.
 
-- Add Prisma and PostgreSQL only when persistence work starts.
-- Add authentication after the presentation model is stable.
-- Add dashboard routes for listing, opening, and deleting presentations.
+- Add Prisma and Prisma Postgres for presentation storage.
+- Store editable `PresentationDeck` JSON, validation state, generation metadata, and export metadata.
+- Add routes for listing, saving, loading, and updating saved presentations.
+- Wire the generation/edit/export workspace to save only valid decks.
 - Keep local environment variables untracked.
+- Defer authentication until saved deck workflows are stable.
 
 ### 7-polish
 

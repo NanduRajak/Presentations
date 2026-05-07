@@ -125,7 +125,7 @@ const slideElementSchema = z.discriminatedUnion("type", [
   chartSlideElementSchema,
 ]);
 
-const deckSchema = z.object({
+export const presentationDeckSchema = z.object({
   id: z.string().trim().min(1),
   title: z.string().trim().min(1),
   description: z.string().trim().min(1),
@@ -175,7 +175,7 @@ export const presentationGenerationOutputSchema = z.object({
   deckPlan: deckPlanSchema,
   slidePlans: z.array(slidePlanSchema),
   designSystem: designSystemSchema,
-  deck: deckSchema,
+  deck: presentationDeckSchema,
   validation: z.object({
     ok: z.boolean(),
     issues: z.array(validationIssueSchema),

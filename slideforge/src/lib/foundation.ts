@@ -55,12 +55,12 @@ export const foundationMilestones: FoundationMilestone[] = [
     tasksTotal: 4,
   },
   {
-    id: "6-persistence-auth",
-    title: "Persistence and auth",
+    id: "6-persistence-flow",
+    title: "Persistence flow",
     status: "active",
-    summary: "Prisma, PostgreSQL, authentication, and dashboard CRUD.",
-    tasksCompleted: 0,
-    tasksTotal: 4,
+    summary: "Prisma Postgres storage, saved deck APIs, and JSON-first save/load.",
+    tasksCompleted: 5,
+    tasksTotal: 7,
   },
   {
     id: "7-polish",

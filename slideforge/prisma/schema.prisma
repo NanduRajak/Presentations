@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Presentation {
+  id             String    @id @default(cuid())
+  deckId         String    @unique
+  title          String
+  description    String
+  status         String
+  audience       String
+  goal           String
+  slideCount     Int
+  validationOk   Boolean
+  validationData Json
+  deck           Json
+  generationData Json?
+  lastExportedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([updatedAt])
+  @@index([validationOk])
+}

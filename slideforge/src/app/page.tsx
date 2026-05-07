@@ -1,4 +1,5 @@
 import { PresentationEditor } from "@/components/presentations";
+import { DatabaseConfigurationError, listSavedPresentations } from "@/lib/db";
 import {
   appStats,
   foundationMilestones,
@@ -6,8 +7,36 @@ import {
   recentPresentations,
 } from "@/lib/foundation";
 import { sampleDecks } from "@/lib/presentations";
+import type { SavedPresentationSummary } from "@/types/presentation-persistence";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+async function loadSavedPresentationSummaries(): Promise<{
+  message: string;
+  presentations: SavedPresentationSummary[];
+}> {
+  try {
+    return {
+      message: "",
+      presentations: await listSavedPresentations(),
+    };
+  } catch (error) {
+    if (error instanceof DatabaseConfigurationError) {
+      return {
+        message: error.message,
+        presentations: [],
+      };
+    }
+
+    return {
+      message: "Saved decks could not be loaded.",
+      presentations: [],
+    };
+  }
+}
+
+export default async function Home() {
+  const savedPresentationState = await loadSavedPresentationSummaries();
   const activeMilestone = foundationMilestones.find(
     (milestone) => milestone.status === "active",
   );
@@ -49,43 +78,29 @@ export default function Home() {
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#c7bca5]">
-                  New deck
+                  Creation flow
                 </p>
                 <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold leading-tight">
-                  Describe the story, audience, and outcome.
+                  Generate, validate, save, edit, and export from one deck contract.
                 </h2>
               </div>
               <span className="rounded-md bg-[#d8f275] px-3 py-2 text-sm font-semibold text-[#181713]">
-                Generator contract ready
+                Persistence ready
               </span>
             </div>
 
-            <form className="mt-8 grid gap-4" action="#">
-              <label className="grid gap-3" htmlFor="deck-prompt">
-                <span className="text-sm font-medium text-[#d8d0c0]">
-                  Presentation prompt
-                </span>
-                <textarea
-                  className="min-h-44 resize-none rounded-md bg-[#fffaf0] p-4 text-base leading-7 text-[#181713] shadow-[inset_0_0_0_1px_rgba(255,255,255,0.12)] outline-none transition-shadow focus:shadow-[inset_0_0_0_2px_#d8f275]"
-                  id="deck-prompt"
-                  name="prompt"
-                  placeholder="Create a 10-slide board update for Q2 pipeline health, including risks, next actions, and a concise close."
-                />
-              </label>
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <p className="max-w-xl text-pretty text-sm leading-6 text-[#c7bca5]">
-                  Generation now streams through a typed route when AI Gateway
-                  credentials and a SlideForge model are configured.
-                </p>
-                <button
-                  className="min-h-11 rounded-md bg-[#d8f275] px-5 py-3 text-sm font-semibold text-[#181713] transition-transform active:scale-[0.96]"
-                  disabled
-                  type="button"
-                >
-                  Wire client next
-                </button>
-              </div>
-            </form>
+            <div className="mt-8 grid gap-3 sm:grid-cols-3">
+              {["Plan before slides", "Store editable JSON", "Export PPTX on demand"].map(
+                (item) => (
+                  <div
+                    className="rounded-md bg-white/[0.08] p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.08)]"
+                    key={item}
+                  >
+                    <p className="text-sm font-semibold text-[#fffaf0]">{item}</p>
+                  </div>
+                ),
+              )}
+            </div>
           </div>
 
           <aside className="rounded-lg bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.08),0_18px_40px_rgba(40,35,24,0.08)]">
@@ -164,7 +179,11 @@ export default function Home() {
           </div>
         </section>
 
-        <PresentationEditor decks={sampleDecks} />
+        <PresentationEditor
+          decks={sampleDecks}
+          persistenceMessage={savedPresentationState.message}
+          savedPresentations={savedPresentationState.presentations}
+        />
 
         <section className="grid gap-5 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)]">
           <div className="rounded-lg bg-white p-5 shadow-[0_1px_0_rgba(0,0,0,0.08),0_18px_40px_rgba(40,35,24,0.08)]">
